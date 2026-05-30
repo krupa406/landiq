@@ -1,4 +1,3 @@
-
 # Landiq — Consumer Property Discovery and Decision Platform
 
 > **Bring senior developer thinking to the consumer, and put the tools to act on it directly in their hands, end to end.**
@@ -120,30 +119,30 @@ Each persona drives a different **default scoring weight profile** (see [Scoring
 ```mermaid
 flowchart TD
     A([User lands on Landiq]) --> B{Choose intake mode}
-    B -->|Chat-led| C[AI assistant collects brief\nfrom free-form description]
-    B -->|Filter-led| D[Structured form:\ntype · beds · budget · location]
+    B -->|Chat-led| C["AI assistant collects brief<br/>from free-form description"]
+    B -->|Filter-led| D["Structured form:<br/>type - beds - budget - location"]
     C --> E[Brief object confirmed]
     D --> E
 
     E --> F{Financial profiling}
-    F -->|Manual entry| G[Income · deposit · debts\ndependants · expenses]
-    F -->|Open banking CDR| H[Connect bank via accredited\nintermediary e.g. Basiq]
-    G --> I[Affordability envelope\nMax purchase price or rent band]
+    F -->|Manual entry| G["Income - deposit - debts<br/>dependants - expenses"]
+    F -->|Open banking CDR| H["Connect bank via accredited<br/>intermediary e.g. Basiq"]
+    G --> I["Affordability envelope<br/>Max purchase price or rent band"]
     H --> I
 
-    I --> J[Preference capture\nAnchors · dwelling · lifestyle · risk]
-    J --> K[🗺️ Map reveal\nSydney heatmap — red to green\nscored against the brief]
+    I --> J["Preference capture<br/>Anchors - dwelling - lifestyle - risk"]
+    J --> K["Map reveal<br/>Sydney heatmap - red to green<br/>scored against the brief"]
 
     K --> L{User interrogates}
-    L -->|Click area| M[Area panel\nScore breakdown · top drivers]
-    L -->|Draw radius| N[Ranked listings\nmatching brief and budget]
+    L -->|Click area| M["Area panel<br/>Score breakdown and top drivers"]
+    L -->|Draw radius| N["Ranked listings<br/>matching brief and budget"]
 
     M --> O{Happy with results?}
     N --> O
-    O -->|No| P[💬 Chat co-pilot\nAdjust filters · relax constraints\nExplain tradeoffs]
+    O -->|No| P["Chat co-pilot<br/>Adjust filters - relax constraints<br/>Explain tradeoffs"]
     P --> K
 
-    O -->|Yes - purchaser| Q[Area dossier\nDemographics · supply pipeline\nComparables · risk overlays]
+    O -->|Yes - purchaser| Q["Area dossier<br/>Demographics - supply pipeline<br/>Comparables - risk overlays"]
     O -->|Yes - renter| R[Shortlist and save]
     Q --> R
     R --> S([Export brief / broker referral])
@@ -167,30 +166,30 @@ This is the analytical core and Landiq's main defensible IP — it is where deve
 
 ```mermaid
 flowchart LR
-    subgraph Components["Component Scores (each 0–100)"]
-        A["🏷️ Affordability (A)\nHard gate + graded score\nHeadroom rewarded, stretch penalised"]
-        P["🏠 Preference (P)\nDwelling and feature match\nMust-have weighted above nice-to-have"]
-        L["🌳 Lifestyle (L)\nCommute · amenity · schools\nTransport · walkability · parks"]
-        R["⚠️ Risk (R)\nFlood · bushfire · heritage\nPlanned high-density"]
-        V["📈 Value (V)\nPurchasers only\nGrowth · yield · supply/demand\nInfrastructure catalysts"]
+    subgraph Components["Component Scores (each 0-100)"]
+        A["Affordability (A)<br/>Hard gate + graded score<br/>Headroom rewarded, stretch penalised"]
+        P["Preference (P)<br/>Dwelling and feature match<br/>Must-have weighted above nice-to-have"]
+        L["Lifestyle (L)<br/>Commute - amenity - schools<br/>Transport - walkability - parks"]
+        R["Risk (R)<br/>Flood - bushfire - heritage<br/>Planned high-density"]
+        V["Value (V)<br/>Purchasers only<br/>Growth - yield - supply vs demand<br/>Infrastructure catalysts"]
     end
 
     subgraph Gates["Hard Gates"]
-        GA["Affordability gate\nEntry price > max budget → RED"]
-        GR["Risk gate\nZero-tolerance overlay → RED"]
+        GA["Affordability gate<br/>Entry price exceeds max budget → RED"]
+        GR["Risk gate<br/>Zero-tolerance overlay → RED"]
     end
 
     A --> GA
     R --> GR
-    GA -->|Pass| WS["Weighted Sum\nwA·A + wP·P + wL·L + wR·R + wV·V"]
+    GA -->|Pass| WS["Weighted Sum<br/>wA*A + wP*P + wL*L + wR*R + wV*V"]
     GR -->|Pass| WS
-    GA -->|Fail| RED["🔴 Excluded"]
+    GA -->|Fail| RED[Excluded - RED floor]
     GR -->|Fail| RED
     P --> WS
     L --> WS
     V --> WS
-    WS --> NORM["Normalise 0–100"]
-    NORM --> HM["🗺️ Heatmap colour\n🔴 → 🟡 → 🟢"]
+    WS --> NORM["Normalise 0-100"]
+    NORM --> HM["Heatmap colour<br/>Red to Yellow to Green"]
 ```
 
 ### Default Weight Profiles by Persona
@@ -222,33 +221,33 @@ All data is scoped to **Greater Sydney / NSW**. The architectural principle is: 
 ```mermaid
 flowchart TD
     subgraph Live["Live Feeds (stream direct)"]
-        L1["NSW Planning Portal\nLEP/DCP zoning · ePlanning spatial"]
-        L2["NSW Flood Data Portal\nCouncil flood layers"]
-        L3["NSW RFS\nBush Fire Prone Land"]
-        L4["Transport for NSW Open Data Hub\nGTFS · Metro · trains · buses · ferries"]
-        L5["NSW State Heritage Register\nCouncil heritage overlays"]
-        L6["NSW Dept of Education\nSchool catchment areas"]
+        L1["NSW Planning Portal<br/>LEP/DCP zoning - ePlanning spatial"]
+        L2["NSW Flood Data Portal<br/>Council flood layers"]
+        L3["NSW RFS<br/>Bush Fire Prone Land"]
+        L4["Transport for NSW Open Data Hub<br/>GTFS - Metro - trains - buses - ferries"]
+        L5["NSW State Heritage Register<br/>Council heritage overlays"]
+        L6["NSW Dept of Education<br/>School catchment areas"]
     end
 
     subgraph Scheduled["Scheduled Pulls"]
-        S1["ABS Census\nSA1/SA2 demographics\nPopulation · income · household"]
-        S2["ABS Building Approvals\nSupply pipeline · Sydney SA4s"]
-        S3["NSW Valuer General\nBulk property sales data"]
-        S4["NSW DPHI\nPrecinct and rezoning programs\nPopulation projections"]
+        S1["ABS Census<br/>SA1/SA2 demographics<br/>Population - income - household"]
+        S2["ABS Building Approvals<br/>Supply pipeline - Sydney SA4s"]
+        S3["NSW Valuer General<br/>Bulk property sales data"]
+        S4["NSW DPHI<br/>Precinct and rezoning programs<br/>Population projections"]
     end
 
     subgraph Listings["Listing Feeds"]
-        LS1["Domain API\nSale and rental listings"]
-        LS2["REA / PropTrack\nAgent feeds"]
+        LS1["Domain API<br/>Sale and rental listings"]
+        LS2["REA / PropTrack<br/>Agent feeds"]
     end
 
     subgraph Banking["Open Banking"]
-        B1["CDR via accredited intermediary\ne.g. Basiq or Frollo"]
+        B1["CDR via accredited intermediary<br/>e.g. Basiq or Frollo"]
     end
 
     subgraph Map["Base Map"]
-        M1["Mapbox GL JS / MapLibre\n+ OpenStreetMap"]
-        M2["NSW SIX Maps imagery\nOptional satellite layer"]
+        M1["Mapbox GL JS / MapLibre<br/>+ OpenStreetMap"]
+        M2["NSW SIX Maps imagery<br/>Optional satellite layer"]
     end
 
     Live --> SC[Scoring Service]
@@ -286,14 +285,14 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    M1["M1 · Intake\nChat or filter brief\nRent / Buy / Purpose"] --> M2
-    M2["M2 · Financial Profiling\nBorrowing capacity\nAcquisition costs\nFirst-home concessions"] --> M3
-    M3["M3 · Scoring Engine\nSuitability 0–100\nWeighted components\nLive recompute"] --> M4
-    M4["M4 · Map & GIS\nMapbox / MapLibre\nHeatmap · data layers\nPan · zoom · satellite"] --> M5
-    M5["M5 · Property Discovery\nClick / draw radius\nRanked listings\nFit score + why matched"] --> M6
-    M6["M6 · Co-pilot\nNL refinement\nTradeoff explanations\nProactive dead-end diagnosis"] --> M7
-    M7["M7 · Intelligence Layer\nArea dossier\nDemographics · supply\nComparables · risks"] --> M8
-    M8["M8 · Shortlist & Act\nSave · compare · alert\nExport · broker referral"]
+    M1["M1 - Intake<br/>Chat or filter brief<br/>Rent / Buy / Purpose"] --> M2
+    M2["M2 - Financial Profiling<br/>Borrowing capacity<br/>Acquisition costs<br/>First-home concessions"] --> M3
+    M3["M3 - Scoring Engine<br/>Suitability 0-100<br/>Weighted components<br/>Live recompute"] --> M4
+    M4["M4 - Map and GIS<br/>Mapbox / MapLibre<br/>Heatmap and data layers<br/>Pan - zoom - satellite"] --> M5
+    M5["M5 - Property Discovery<br/>Click or draw radius<br/>Ranked listings<br/>Fit score + why matched"] --> M6
+    M6["M6 - Co-pilot<br/>NL refinement<br/>Tradeoff explanations<br/>Proactive dead-end diagnosis"] --> M7
+    M7["M7 - Intelligence Layer<br/>Area dossier<br/>Demographics - supply<br/>Comparables - risks"] --> M8
+    M8["M8 - Shortlist and Act<br/>Save - compare - alert<br/>Export - broker referral"]
 ```
 
 ### Key Functional Requirements
@@ -347,30 +346,30 @@ Phasing is by **capability depth within Sydney**, not geographic rollout. The wh
 gantt
     title Landiq — Phasing Roadmap (Greater Sydney)
     dateFormat  YYYY-MM
-    section Phase 0 · Hackathon
-        Slice of Sydney (Inner West + Lower North Shore)  :done, p0a, 2026-05, 1M
+    section Phase 0 - Hackathon
+        Slice of Sydney - Inner West and Lower North Shore :done, p0a, 2026-05, 1M
         Manual financial entry only                        :done, p0b, 2026-05, 1M
-        Heatmap with 3–4 real layers                       :done, p0c, 2026-05, 1M
+        Heatmap with 3-4 real layers                       :done, p0c, 2026-05, 1M
         Click-and-radius to ranked listings                :done, p0d, 2026-05, 1M
-        Working co-pilot — adjust filters and explain      :done, p0e, 2026-05, 1M
+        Working co-pilot - adjust filters and explain      :done, p0e, 2026-05, 1M
 
-    section Phase 1 · MVP
+    section Phase 1 - MVP
         Full Greater Sydney coverage                       :p1a, 2026-06, 3M
         CDR via accredited intermediary                    :p1b, 2026-06, 3M
-        Full affordability engine (NSW transfer duty)      :p1c, 2026-06, 3M
+        Full affordability engine with NSW transfer duty   :p1c, 2026-06, 3M
         Persona weight profiles                            :p1d, 2026-07, 2M
         Full NSW GIS layer set                             :p1e, 2026-07, 2M
         Shortlist and compare                              :p1f, 2026-07, 2M
         Compliance review complete                         :crit, p1g, 2026-08, 1M
 
-    section Phase 2 · Intelligence
+    section Phase 2 - Intelligence
         Purchaser intelligence layer                       :p2a, 2026-09, 3M
-        Census trends · supply pipeline · comparables      :p2b, 2026-09, 3M
+        Census trends - supply pipeline - comparables      :p2b, 2026-09, 3M
         Alerts and scenario comparison                     :p2c, 2026-10, 2M
-        Deepen LGA coverage (patchy council data)          :p2d, 2026-10, 2M
+        Deepen LGA coverage patchy council data            :p2d, 2026-10, 2M
 
-    section Phase 3 · Monetisation
-        Broker and buyer's-agent referral                  :p3a, 2026-12, 3M
+    section Phase 3 - Monetisation
+        Broker and buyers-agent referral                   :p3a, 2026-12, 3M
         Export and share brief                             :p3b, 2026-12, 2M
         Monetisation model live                            :p3c, 2027-01, 2M
 ```
